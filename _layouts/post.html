@@ -25,3 +25,23 @@ layout: default
 
   <div class="hidden-comments" style="display:none"></div>
 </article>
+
+<!-- Соседние записи: только на странице поста (лента выводит post.content без этого шаблона).
+     Через эти ссылки Google, обходя известные посты, находит соседние. Вне article и с
+     data-pagefind-ignore — чтобы поиск не находил пост по заголовкам соседей. -->
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="Соседние записи" data-pagefind-ignore>
+  {% if page.previous %}
+  <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+    <span class="post-nav__label">← Предыдущая запись</span>
+    <span class="post-nav__title">{{ page.previous.title | escape }}</span>
+  </a>
+  {% endif %}
+  {% if page.next %}
+  <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}" rel="next">
+    <span class="post-nav__label">Следующая запись →</span>
+    <span class="post-nav__title">{{ page.next.title | escape }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}
