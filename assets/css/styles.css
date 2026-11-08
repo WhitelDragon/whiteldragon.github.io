@@ -553,6 +553,47 @@ a.film-fullver:hover { background: #0f172a; }
   margin-right: 6px;
 }
 
+/* Упомянутые персоналии внизу поста */
+.post-personas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #eef0f4;
+}
+.post-personas__label { margin-right: 4px; font-size: .8rem; color: var(--muted); }
+.post-persona {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #f7f8fa;
+  color: var(--text);
+  font-size: .85rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.post-persona:hover { border-color: #c5cae9; background: #eef0fb; color: var(--brand); }
+.post-persona__pic {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: center 35% / cover no-repeat;
+}
+.post-persona__pic--letter {
+  display: grid;
+  place-items: center;
+  background: #c5cae9;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
 /* Соседние записи под постом (только на странице поста) */
 .post-nav {
   display: grid;
