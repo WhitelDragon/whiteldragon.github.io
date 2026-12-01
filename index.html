@@ -20,6 +20,7 @@ title: Лента
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <p class="date">{{ post.date | date: "%d %b %Y" }}</p>
       {{ post.content }}
+      {% include post-personas.html refs=post.persona_refs %}
  {% comment %} скрипт комментариев сам подставит кнопку/контейнер по data-pid {% endcomment %}
     </article>
   {% endfor %}

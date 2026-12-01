@@ -553,15 +553,24 @@ a.film-fullver:hover { background: #0f172a; }
   margin-right: 6px;
 }
 
-/* Упомянутые персоналии внизу поста */
-.post-personas {
+/* Упомянутые персоналии внизу поста (лента и страница поста): чипы слева, «Комментарии» справа
+   в той же строке. Не помещаются рядом — вниз уходит кнопка (flex-basis чипов = их полная ширина). */
+.post-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px 12px;
   margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid #eef0f4;
+}
+.post-foot .vkcom-bar { margin: 0 0 0 auto; }
+.post-personas {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .post-personas__label { margin-right: 4px; font-size: .8rem; color: var(--muted); }
 .post-persona {

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Чипы «Упоминаются» под записью — в ленте (index.html) и на странице поста (_layouts/post.html).
+  include.refs — persona_refs поста (_plugins/post_personas.rb).
+  Фото фоном, а не <img>: иначе Pagefind может взять аватарку как миниатюру поста в поиске.
+  Пустой .vkcom-bar — место для кнопки «Комментарии»: assets/js/comments.js кладёт её туда,
+  и она встаёт в одну строку с чипами.
+{%- endcomment -%}
+{%- if include.refs %}
+<div class="post-foot">
+  <footer class="post-personas" aria-label="Упомянутые персоналии" data-pagefind-ignore>
+    <span class="post-personas__label">Упоминаются</span>
+    {%- for p in include.refs %}
+    <a class="post-persona" href="{{ '/personas/' | append: p.id | append: '/' | relative_url }}">
+      {%- if p.photo -%}
+        <span class="post-persona__pic" style="background-image:url('{{ p.photo | relative_url }}')" aria-hidden="true"></span>
+      {%- else -%}
+        <span class="post-persona__pic post-persona__pic--letter" aria-hidden="true">{{ p.nick | slice: 0 }}</span>
+      {%- endif -%}
+      {{ p.nick }}
+    </a>
+    {%- endfor %}
+  </footer>
+  <div class="vkcom-bar"></div>
+</div>
+{%- endif %}

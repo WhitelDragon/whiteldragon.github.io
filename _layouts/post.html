@@ -23,23 +23,7 @@ layout: default
   </p>
   {% endif %}
 
-  <!-- Упомянутые персоналии (page.persona_refs — _plugins/post_personas.rb). Фото фоном, а не <img>:
-       иначе Pagefind может взять аватарку как миниатюру поста в поиске. -->
-  {%- if page.persona_refs %}
-  <footer class="post-personas" aria-label="Упомянутые персоналии" data-pagefind-ignore>
-    <span class="post-personas__label">Упоминаются</span>
-    {%- for p in page.persona_refs %}
-    <a class="post-persona" href="{{ '/personas/' | append: p.id | append: '/' | relative_url }}">
-      {%- if p.photo -%}
-        <span class="post-persona__pic" style="background-image:url('{{ p.photo | relative_url }}')" aria-hidden="true"></span>
-      {%- else -%}
-        <span class="post-persona__pic post-persona__pic--letter" aria-hidden="true">{{ p.nick | slice: 0 }}</span>
-      {%- endif -%}
-      {{ p.nick }}
-    </a>
-    {%- endfor %}
-  </footer>
-  {%- endif %}
+  {% include post-personas.html refs=page.persona_refs %}
 
   <div class="hidden-comments" style="display:none"></div>
 </article>
